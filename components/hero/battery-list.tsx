@@ -11,7 +11,7 @@ import Estacionaria from "@/assets/hero/images/battery-types/estacionaria.webp";
 import Nautica from "@/assets/hero/images/battery-types/nautica.webp";
 import Nobreak from "@/assets/hero/images/battery-types/nobreak.webp";
 import Pesada from "@/assets/hero/images/battery-types/pesada.webp";
-import { sendGTMEvent } from "@next/third-parties/google";
+import { trackWhatsappClick } from "@/lib/track";
 import { WHATSAPP_URL } from "@/lib/content";
 
 export interface BatteryBanner {
@@ -119,13 +119,7 @@ export function BatteryCard({ battery }: { battery: BatteryBanner }) {
             href={WHATSAPP_URL}
             className="mt-5 w-fit rounded-lg bg-green-secondary px-4 py-2 z-10 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-green-tertiary"
             onClick={() =>
-              sendGTMEvent({
-                event: "whatsapp_click",
-                event_category: "engagement",
-                event_label: "hero_cta",
-                value: 1,
-                currency: "BRL",
-              })
+              trackWhatsappClick("hero_cta")
             }
           >
             Pedir agora

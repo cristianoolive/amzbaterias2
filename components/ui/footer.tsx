@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { sendGTMEvent } from "@next/third-parties/google";
+import { trackWhatsappClick } from "@/lib/track";
 
 import { Container } from "./container";
 
@@ -77,13 +77,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="flex gap-2 items-center ml-6"
                   onClick={() =>
-                    sendGTMEvent({
-                      event: "whatsapp_click",
-                      event_category: "engagement",
-                      event_label: "footer",
-                      value: 1,
-                      currency: "BRL",
-                    })
+                    trackWhatsappClick("footer")
                   }
                 >
                   <p className="font-light">092</p>

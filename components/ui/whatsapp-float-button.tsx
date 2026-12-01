@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import WppIcon from "@/assets/icons/whatsapp_icon.svg";
-import { sendGTMEvent } from "@next/third-parties/google";
+import { trackWhatsappClick } from "@/lib/track";
 import { WHATSAPP_URL } from "@/lib/content";
 
 export function WhatsappFloatButton() {
@@ -17,13 +17,7 @@ export function WhatsappFloatButton() {
       rel="noopener noreferrer"
       aria-label="Fale conosco no Whatsapp"
       onClick={() =>
-        sendGTMEvent({
-          event: "whatsapp_click",
-          event_category: "engagement",
-          event_label: "floating_button",
-          value: 1,
-          currency: "BRL",
-        })
+        trackWhatsappClick("floating_button")
       }
       className={`fixed bottom-6 right-6 z-50 transition-all duration-300 ${
         visible

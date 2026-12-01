@@ -19,7 +19,7 @@ import CrediarioBemol from "@/assets/hero/images/introduction/crediario-bemol.we
 import AmericanExpress from "@/assets/hero/images/introduction/american-express.webp";
 
 import WppIcon from "@/assets/icons/whatsapp_icon.svg";
-import { sendGTMEvent } from "@next/third-parties/google";
+import { trackWhatsappClick } from "@/lib/track";
 import { WHATSAPP_URL } from "@/lib/content";
 
 export function Introduction() {
@@ -72,13 +72,7 @@ export function Introduction() {
                 rel="noopener noreferrer"
                 className="relative flex w-fit items-center justify-center rounded-md bg-green-secondary px-6 py-2 text-2xl text-white transition-colors hover:bg-green-tertiary"
                 onClick={() =>
-                  sendGTMEvent({
-                    event: "whatsapp_click",
-                    event_category: "engagement",
-                    event_label: "hero_cta",
-                    value: 1,
-                    currency: "BRL",
-                  })
+                  trackWhatsappClick("hero_cta")
                 }
               >
                 <span>
@@ -148,13 +142,7 @@ export function Introduction() {
                 rel="noopener noreferrer"
                 className=" relative z-10 flex w-fit items-center justify-center rounded-md bg-green-secondary px-6 py-2 text-2xl text-white transition-colors hover:bg-green-tertiary"
                 onClick={() =>
-                  sendGTMEvent({
-                    event: "whatsapp_click",
-                    event_category: "engagement",
-                    event_label: "hero_cta",
-                    value: 1,
-                    currency: "BRL",
-                  })
+                  trackWhatsappClick("hero_cta")
                 }
               >
                 <span>
